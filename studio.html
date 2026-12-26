@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en" data-btn-style="gradient">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Midnight UI — Studio</title>
+<link rel="stylesheet" href="css/midnight-ui.css">
+<link rel="stylesheet" href="css/studio.css">
+</head>
+<body class="m-body">
+<div class="m-wrap" style="max-width:1280px">
+
+  <header class="m-header">
+    <div class="m-logo"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+    <div>
+      <h1 class="m-title">Theme Studio</h1>
+      <div class="m-subtitle">Edit tokens &amp; component properties — preview updates live, export drops into any project</div>
+    </div>
+    <span class="m-pill m-pill--ok"><span class="m-dot"></span><span id="saveState">Saved locally</span></span>
+  </header>
+
+  <div class="studio-topbar">
+    <input class="m-input" id="themeName" type="text" value="Midnight" style="width:170px" aria-label="Theme name">
+    <select class="m-select" id="presetSelect" style="width:auto" aria-label="Preset"></select>
+    <button class="m-btn m-btn--sm m-btn--ghost" id="saveAsBtn" type="button">Save as…</button>
+    <span class="spacer"></span>
+    <button class="m-btn m-btn--sm m-btn--ghost" id="undoBtn" type="button">↩ Undo</button>
+    <button class="m-btn m-btn--sm m-btn--ghost" id="redoBtn" type="button">Redo ↪</button>
+    <button class="m-btn m-btn--sm m-btn--ghost" id="resetBtn" type="button">Reset</button>
+    <button class="m-btn m-btn--sm" id="exportCssBtn" type="button">Export CSS</button>
+    <button class="m-btn m-btn--sm m-btn--ghost" id="exportJsonBtn" type="button">Export JSON</button>
+    <label class="m-btn m-btn--sm m-btn--ghost" for="importFile" style="margin:0">Import JSON</label>
+    <input id="importFile" type="file" accept="application/json,.json" hidden>
+  </div>
+
+  <div class="studio-layout">
+    <aside class="studio-panel">
+      <h3>Tokens</h3>
+      <div id="groupList"></div>
+      <h3 style="margin-top:22px">Contrast</h3>
+      <div id="contrastList"><span class="m-muted">…</span></div>
+      <p class="studio-hint">WCAG ratios for key text pairs. Click a component in the preview to jump to its properties.</p>
+    </aside>
+
+    <main class="preview-col">
+      <div class="preview-bg-switch">
+        <span class="m-muted" style="font-size:13px;align-self:center">Preview backdrop:</span>
+        <button class="m-btn m-btn--sm m-btn--ghost" type="button" data-bg="theme">Theme</button>
+        <button class="m-btn m-btn--sm m-btn--ghost" type="button" data-bg="checker">Checker</button>
+        <button class="m-btn m-btn--sm m-btn--ghost" type="button" data-bg="solid">Surface</button>
+      </div>
+      <div class="preview-area" id="previewArea">
+        <div class="m-header clickable" data-group="base" title="Header — edit Base properties">
+          <div class="m-logo"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+          <div><div class="m-title" style="font-size:20px">Preview app</div><div class="m-subtitle">Every control here is a real component</div></div>
+          <span class="m-pill m-pill--ok"><span class="m-dot"></span>Running</span>
+        </div>
+
+        <section class="m-card clickable" data-group="shape" title="Card — edit Shape & spacing">
+          <h2 class="m-card__title"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 9h18M9 21V9"/></svg>Buttons &amp; status</h2>
+          <button class="m-btn" type="button">Primary</button>
+          <button class="m-btn m-btn--ghost" type="button">Ghost</button>
+          <button class="m-btn m-btn--danger" type="button">Danger</button>
+          <button class="m-btn" type="button">Default</button>
+          <button class="m-btn" type="button" disabled>Disabled</button>
+          <p style="margin-top:16px">
+            <span class="m-pill m-pill--ok"><span class="m-dot"></span>Online</span>
+            <span class="m-pill m-pill--warn">Warming up</span>
+            <span class="m-pill m-pill--off">Disabled</span>
+            <span class="m-spinner" style="margin-left:10px"></span>
+          </p>
+          <progress class="m-progress" id="previewProg" max="100" value="65"></progress>
+          <p style="margin:10px 0 0"><button class="m-btn m-btn--sm m-btn--ghost" id="runPreviewProg" type="button">Replay progress</button></p>
+        </section>
+
+        <section class="m-card clickable" data-group="colors" title="Form — edit Colors">
+          <h2 class="m-card__title"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Form</h2>
+          <div class="m-field">
+            <label>Server name</label><input class="m-input" type="text" value="My Server">
+            <div class="m-row">
+              <div><label>Port</label><input class="m-input" type="number" value="8080"></div>
+              <div><label>Mode</label><select class="m-select"><option>Always-on</option><option>On-demand</option></select></div>
+            </div>
+            <label class="m-switch-row"><span>Enable notifications</span><span class="m-switch"><input type="checkbox" checked><span class="m-track"></span></span></label>
+          </div>
+          <div class="m-alert m-alert--ok">All systems nominal.</div>
+          <div class="m-alert m-alert--warn">Your session expires in 5 minutes.</div>
+        </section>
+      </div>
+    </main>
+
+    <aside class="studio-panel">
+      <h3 id="inspectorTitle">Properties</h3>
+      <div id="inspector"></div>
+      <p class="studio-hint">Changes apply instantly and auto-save in this browser. Export CSS produces a small override file — include it <em>after</em> `midnight-ui.css` in any project.</p>
+    </aside>
+  </div>
+
+</div>
+<script src="js/midnight-ui.js"></script>
+<script src="js/studio.js"></script>
+</body>
+</html>

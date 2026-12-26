@@ -1,0 +1,29 @@
+/* Studio chrome — layout only; all component styling comes from midnight-ui.css */
+body.m-body { font-size: 15px; }
+.studio-topbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 18px; }
+.studio-topbar .m-input { width: auto; }
+.studio-topbar .spacer { flex: 1; }
+.studio-layout { display: grid; grid-template-columns: 220px minmax(0, 1fr) 300px; gap: 18px; align-items: start; }
+.studio-panel { background: var(--m-panel); border: 1px solid var(--m-border); border-radius: var(--m-radius); padding: 18px; backdrop-filter: blur(var(--m-blur)); }
+.studio-panel h3 { margin: 0 0 12px; font-size: 12px; text-transform: uppercase; letter-spacing: .12em; color: var(--m-muted); }
+.group-btn { display: block; width: 100%; text-align: left; background: transparent; border: 1px solid transparent; color: var(--m-text); padding: 9px 12px; border-radius: var(--m-radius-sm); font: inherit; font-size: 14px; cursor: pointer; margin-bottom: 4px; }
+.group-btn:hover { background: rgba(255,255,255,.06); }
+.group-btn.active { background: linear-gradient(90deg, var(--m-a1), var(--m-a2)); color: #fff; font-weight: 650; }
+.prop-row { margin-bottom: 16px; }
+.prop-row label { display: block; font-size: 13px; color: var(--m-muted); margin: 0 0 6px; }
+.prop-row .val { float: right; color: var(--m-text); font-family: ui-monospace, Consolas, monospace; font-size: 12px; }
+.prop-row input[type="range"] { width: 100%; accent-color: var(--m-a2); }
+.prop-row input[type="color"] { width: 100%; height: 38px; padding: 2px; background: var(--m-input-bg); border: 1px solid var(--m-border); border-radius: var(--m-radius-sm); cursor: pointer; }
+.prop-row select { width: 100%; }
+.contrast-item { display: flex; justify-content: space-between; align-items: center; font-size: 13px; padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,.05); }
+.contrast-item:last-child { border-bottom: 0; }
+.preview-bg-switch { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+.preview-area { border: 1px dashed var(--m-border); border-radius: var(--m-radius); padding: 22px; transition: background .2s; }
+.preview-area.checker { background: repeating-conic-gradient(#2a3040 0% 25%, #1c2130 0% 50%) 0 0 / 24px 24px; }
+.clickable { cursor: pointer; }
+.clickable:hover { outline: 1px dashed var(--m-a2); outline-offset: 3px; }
+.studio-hint { color: var(--m-muted); font-size: 12.5px; line-height: 1.55; margin-top: 14px; }
+@media (max-width: 1020px) {
+  .studio-layout { grid-template-columns: 1fr; }
+  .studio-layout .preview-col { order: -1; }
+}
