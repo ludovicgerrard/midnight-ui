@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Midnight UI — component showcase</title>
+<link rel="stylesheet" href="css/midnight-ui.css">
+</head>
+<body class="m-body">
+<div class="m-wrap">
+
+  <header class="m-header">
+    <div class="m-logo"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+    <div>
+      <h1 class="m-title">Midnight UI</h1>
+      <div class="m-subtitle">Tiny dark dashboard components — plain CSS / HTML / JS</div>
+    </div>
+    <span class="m-pill m-pill--ok"><span class="m-dot"></span>Running</span>
+  </header>
+  <p style="margin:-10px 0 22px"><a class="m-btn m-btn--sm" href="studio.html" style="text-decoration:none;display:inline-block">Open Theme Studio →</a></p>
+
+  <section class="m-card">
+    <h2 class="m-card__title"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 9h18M9 21V9"/></svg>Buttons &amp; pills</h2>
+    <button class="m-btn" data-toast data-message="Primary action clicked" data-type="ok">Primary</button>
+    <button class="m-btn m-btn--ghost" data-toast data-message="Ghost action clicked">Ghost</button>
+    <button class="m-btn m-btn--danger" data-toast data-message="Are you sure?" data-type="err">Danger</button>
+    <button class="m-btn m-btn--sm" data-toast data-message="Small button">Small</button>
+    <hr class="m-divider">
+    <p class="m-muted" style="margin:0 0 10px;font-size:13px">Size scale — buttons &amp; switches share xs / sm / md / lg:</p>
+    <button class="m-btn m-btn--xs" type="button">XSmall</button>
+    <button class="m-btn m-btn--sm" type="button">Small</button>
+    <button class="m-btn m-btn--md" type="button">Medium</button>
+    <button class="m-btn m-btn--lg" type="button">Large</button>
+    <p style="margin:16px 0 0;display:flex;gap:22px;flex-wrap:wrap;align-items:center">
+      <span style="display:inline-flex;align-items:center;gap:8px"><span class="m-switch m-switch--xs"><input type="checkbox" checked><span class="m-track"></span></span> XSmall</span>
+      <span style="display:inline-flex;align-items:center;gap:8px"><span class="m-switch m-switch--sm"><input type="checkbox" checked><span class="m-track"></span></span> Small</span>
+      <span style="display:inline-flex;align-items:center;gap:8px"><span class="m-switch"><input type="checkbox" checked><span class="m-track"></span></span> Medium</span>
+      <span style="display:inline-flex;align-items:center;gap:8px"><span class="m-switch m-switch--lg"><input type="checkbox" checked><span class="m-track"></span></span> Large</span>
+    </p>
+    <hr class="m-divider">
+    <span class="m-pill m-pill--ok"><span class="m-dot"></span>Online</span>
+    <span class="m-pill m-pill--warn">Warming up</span>
+    <span class="m-pill m-pill--off">Disabled</span>
+    <span class="m-spinner" style="margin-left:12px"></span>
+  </section>
+
+  <section class="m-card">
+    <h2 class="m-card__title"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Form</h2>
+    <form id="demo-form">
+      <div class="m-field">
+        <label for="f-name">Name</label>
+        <input class="m-input" id="f-name" type="text" placeholder="e.g. My Server">
+        <div class="m-row">
+          <div><label for="f-port">Port</label><input class="m-input" id="f-port" type="number" value="8080"></div>
+          <div><label for="f-mode">Mode</label>
+            <select class="m-select" id="f-mode">
+              <option>Always-on</option><option>On-demand</option>
+            </select>
+          </div>
+        </div>
+        <label for="f-notes">Notes</label>
+        <textarea class="m-textarea" id="f-notes" placeholder="Optional notes…"></textarea>
+        <label class="m-switch-row"><span>Enable notifications</span><span class="m-switch"><input type="checkbox" checked><span class="m-track"></span></span></label>
+        <label style="margin-top:22px">Input sizes (same xs / sm / md / lg scale)</label>
+        <div class="m-row">
+          <div><input class="m-input m-input--xs" type="text" placeholder="XSmall"></div>
+          <div><input class="m-input m-input--sm" type="text" placeholder="Small"></div>
+          <div><input class="m-input" type="text" placeholder="Medium"></div>
+          <div><input class="m-input m-input--lg" type="text" placeholder="Large"></div>
+        </div>
+      </div>
+      <p style="margin-top:20px"><button class="m-btn" type="submit">Save</button> <span class="m-hint" id="form-msg"></span></p>
+    </form>
+  </section>
+
+  <section class="m-card">
+    <h2 class="m-card__title"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5M12 15V3"/></svg>Tools &amp; progress</h2>
+    <div class="m-tool">
+      <div class="m-tool__name">Chromium <span class="m-pill m-pill--ok">Found</span></div>
+      <span class="m-tool__path">/usr/bin/chromium — Google Chrome for Testing 161.0</span>
+      <button class="m-btn m-btn--ghost" type="button" data-progress-run="demo-prog">Simulate download</button>
+    </div>
+    <div class="m-tool">
+      <div class="m-tool__name">ffmpeg <span class="m-pill m-pill--warn">Not found</span></div>
+      <span class="m-tool__path">tools/ffmpeg — <span class="m-muted">download below or set ffmpegPath</span></span>
+    </div>
+    <progress class="m-progress" id="demo-prog" max="100" value="0" hidden></progress>
+    <div class="m-alert m-alert--ok">All systems nominal.</div>
+    <div class="m-alert m-alert--warn">Your session expires in 5 minutes.</div>
+    <div class="m-alert m-alert--err">Upstream unreachable — retrying.</div>
+  </section>
+
+  <section class="m-card">
+    <h2 class="m-card__title"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M8 10v10"/></svg>Table</h2>
+    <table class="m-table">
+      <thead><tr><th>Name</th><th>Role</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>Alpha</td><td>Primary</td><td><span class="m-pill m-pill--ok"><span class="m-dot"></span>Live</span></td></tr>
+        <tr><td>Beta</td><td>Secondary</td><td><span class="m-pill m-pill--warn">Warming</span></td></tr>
+        <tr><td>Gamma</td><td>Backup</td><td><span class="m-pill m-pill--off">Off</span></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+</div>
+<script src="js/midnight-ui.js"></script>
+<script>
+document.getElementById("demo-form").addEventListener("submit", function (ev) {
+  ev.preventDefault();
+  var name = document.getElementById("f-name").value.trim() || "Untitled";
+  document.getElementById("form-msg").textContent = "saved “" + name + "”";
+  MidnightUI.toast("Configuration saved", "ok");
+});
+</script>
+</body>
+</html>
