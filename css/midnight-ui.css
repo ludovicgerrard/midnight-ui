@@ -214,20 +214,36 @@ body.m-body {
 
 /* Phase 1: segmented, pagination, skeleton, slider, tabs, empty state */
 
-/* Segmented control — real radios in labels (native arrow-key support, no JS).
+/* Segmented control — real radios in labels (native arrow-key support).
+   JS inserts one sliding .m-segmented__thumb behind the checked span
+   (the checked span's own gradient remains as the no-JS fallback).
    <div class="m-segmented" role="radiogroup"><label><input type="radio" name="…"><span>…</span></label></div> */
 .m-segmented {
   --m-seg-py: 8px; --m-seg-px: 16px; --m-seg-font: 14px;
+  position: relative;
   display: inline-flex; gap: 2px; padding: 3px; vertical-align: middle;
   background: var(--m-input-bg); border: 1px solid var(--m-border); border-radius: calc(var(--m-radius-sm) + 2px);
 }
+.m-segmented__thumb {
+  position: absolute; top: 0; left: 0; z-index: 0; width: 0; height: 0; opacity: 0; pointer-events: none;
+  background: linear-gradient(90deg, var(--m-a1), var(--m-a2)); border-radius: var(--m-radius-sm);
+  box-shadow: 0 4px 14px rgb(var(--m-a2-rgb, 34 211 238) / .25);
+}
+.m-segmented__thumb--on { opacity: 1; }
+/* transitions only after the first placement, so init never animates (vanilla segmented pattern) */
+.m-segmented--ready .m-segmented__thumb {
+  transition: transform calc(.18s * var(--m-motion)) cubic-bezier(.4, 0, .2, 1),
+    width calc(.18s * var(--m-motion)) cubic-bezier(.4, 0, .2, 1),
+    height calc(.18s * var(--m-motion)) cubic-bezier(.4, 0, .2, 1);
+}
+@media (prefers-reduced-motion: reduce) { .m-segmented--ready .m-segmented__thumb { transition: none !important; } }
 .m-segmented--xs { --m-seg-py: 4px; --m-seg-px: 10px; --m-seg-font: 12px; }
 .m-segmented--sm { --m-seg-py: 6px; --m-seg-px: 13px; --m-seg-font: 13px; }
 .m-segmented--lg { --m-seg-py: 12px; --m-seg-px: 22px; --m-seg-font: 16px; }
 :root[data-component-size="xs"] .m-segmented { --m-seg-py: 4px; --m-seg-px: 10px; --m-seg-font: 12px; }
 :root[data-component-size="sm"] .m-segmented { --m-seg-py: 6px; --m-seg-px: 13px; --m-seg-font: 13px; }
 :root[data-component-size="lg"] .m-segmented { --m-seg-py: 12px; --m-seg-px: 22px; --m-seg-font: 16px; }
-.m-segmented label { position: relative; cursor: pointer; }
+.m-segmented label { position: relative; z-index: 1; cursor: pointer; }
 .m-segmented input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
 .m-segmented label span {
   display: block; padding: calc(var(--m-seg-py) * var(--m-density)) var(--m-seg-px);
@@ -237,6 +253,8 @@ body.m-body {
 }
 .m-segmented label:hover span { color: var(--m-text); }
 .m-segmented input:checked + span { background: linear-gradient(90deg, var(--m-a1), var(--m-a2)); color: #fff; }
+/* with the sliding thumb present it carries the gradient instead */
+.m-segmented--thumb input:checked + span { background: transparent; }
 .m-segmented input:focus-visible + span { box-shadow: 0 0 0 3px rgb(var(--m-a2-rgb, 34 211 238) / .35); }
 .m-segmented label:has(input:disabled) { cursor: not-allowed; }
 .m-segmented input:disabled + span { opacity: .45; }
@@ -303,12 +321,27 @@ body.m-body {
 .m-range:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 4px rgb(var(--m-a2-rgb, 34 211 238) / .35); }
 .m-range:disabled { opacity: .45; cursor: not-allowed; }
 
-/* Tabs — [data-tabs] auto-init in JS (click + ←/→/Home/End, roving tabindex) */
+/* Tabs — [data-tabs] auto-init in JS (click + ←/→/Home/End, roving tabindex).
+   JS inserts one sliding .m-tabs__indicator underline behind the selected tab
+   (same pattern as the segmented thumb; the selected tab's own border-bottom
+   remains as the no-JS fallback). */
 .m-tabs__list {
+  position: relative;
   display: flex; gap: 4px; border-bottom: 1px solid var(--m-border);
   overflow-x: auto; overflow-y: hidden; scrollbar-width: none;
 }
 .m-tabs__list::-webkit-scrollbar { display: none; }
+.m-tabs__indicator {
+  position: absolute; left: 0; bottom: 0; z-index: 1; width: 0; height: 2px; opacity: 0; pointer-events: none;
+  background: linear-gradient(90deg, var(--m-a1), var(--m-a2)); border-radius: 999px;
+}
+.m-tabs__indicator--on { opacity: 1; }
+/* transitions only after the first placement, so init never animates */
+.m-tabs--ready .m-tabs__indicator {
+  transition: transform calc(.18s * var(--m-motion)) cubic-bezier(.4, 0, .2, 1),
+    width calc(.18s * var(--m-motion)) cubic-bezier(.4, 0, .2, 1);
+}
+@media (prefers-reduced-motion: reduce) { .m-tabs--ready .m-tabs__indicator { transition: none !important; } }
 .m-tabs__tab {
   background: transparent; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px;
   padding: calc(10px * var(--m-density)) 16px; color: var(--m-muted); font: inherit; font-weight: 600;
@@ -317,6 +350,8 @@ body.m-body {
 }
 .m-tabs__tab:hover { color: var(--m-text); }
 .m-tabs__tab[aria-selected="true"] { color: var(--m-text); border-bottom-color: var(--m-a2); }
+/* with the sliding indicator present it carries the underline instead */
+.m-tabs--thumb .m-tabs__tab[aria-selected="true"] { border-bottom-color: transparent; }
 .m-tabs__tab:focus-visible { outline: none; box-shadow: inset 0 0 0 3px rgb(var(--m-a2-rgb, 34 211 238) / .35); border-radius: var(--m-radius-sm) var(--m-radius-sm) 0 0; }
 .m-tabs__tab:disabled { opacity: .45; cursor: not-allowed; }
 .m-tabs__panel { padding-top: calc(16px * var(--m-density)); color: var(--m-muted); font-size: calc(14px * var(--m-font-scale)); line-height: 1.6; }

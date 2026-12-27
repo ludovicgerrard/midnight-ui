@@ -62,11 +62,11 @@ cleanly on top without modifying the library.
 | `m-alert--ok/--err/--warn` | Inline alert boxes |
 | `m-table` | Compact dark table |
 | `m-spinner` | CSS loading spinner |
-| `m-segmented` (+ `--xs/sm/lg`) | One-of-several pill row on real radios (native arrow keys) |
+| `m-segmented` (+ `--xs/sm/lg`) | One-of-several pill row on real radios (native arrow keys, sliding active thumb) |
 | `m-pagination` (+ `--xs/sm/lg`) | Page buttons; rendered by `MidnightUI.renderPagination` / `[data-pagination]` |
 | `m-skeleton` (+ `--title/--circle/--btn`) | Shimmering loading placeholders |
 | `m-range` (+ `--xs/sm/lg`) | Styled native `<input type=range>` with gradient fill |
-| `m-tabs`, `m-tabs__tab`, `m-tabs__panel` | Tabs with click + arrow-key support (`[data-tabs]` auto-init) |
+| `m-tabs`, `m-tabs__tab`, `m-tabs__panel` | Tabs with click + arrow-key support, sliding active underline (`[data-tabs]` auto-init) |
 | `m-empty` (+ `--sm`) | "Nothing here" placeholder: icon, title, hint, action |
 | `m-hint`, `m-muted`, `m-mono`, `m-divider` | Small utilities |
 

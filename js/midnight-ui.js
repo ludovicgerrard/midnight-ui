@@ -3,6 +3,7 @@
    - [data-toast]              click -> toast(data-message, data-type)
    - [data-progress-run="id"]  click -> animate <progress id="id"> 0..100
    - .m-range                  fill synced on input (MidnightUI.syncRange)
+   - .m-segmented              sliding thumb behind checked radio (initSegmented)
    - [data-tabs]               initTabs: click + arrow keys
    - [data-pagination="12"]    renderPagination, fires "m-pagination-change"
 */
@@ -46,8 +47,72 @@
     el.style.setProperty("--m-range-pct", String(Math.max(0, Math.min(100, pct))));
   }
 
+  /* Segmented thumb: one pill slides behind the checked label's span
+     (vanilla-ui-kit pattern). Measure via bounding rects relative to the
+     container; re-place on change and whenever the control resizes
+     (size scale / font scale / density changes). Transition is armed by
+     .m-segmented--ready only after the first placement (double rAF). */
+  function segmentedThumb(seg) {
+    var thumb = seg.querySelector(".m-segmented__thumb");
+    if (!thumb) {
+      thumb = document.createElement("span");
+      thumb.className = "m-segmented__thumb";
+      thumb.setAttribute("aria-hidden", "true");
+      seg.insertBefore(thumb, seg.firstChild);
+      seg.classList.add("m-segmented--thumb");
+    }
+    return thumb;
+  }
+  function moveSegmentedThumb(seg) {
+    var thumb = segmentedThumb(seg);
+    var checked = seg.querySelector("input:checked + span");
+    if (!checked) { thumb.classList.remove("m-segmented__thumb--on"); return; }
+    var sr = checked.getBoundingClientRect(), cr = seg.getBoundingClientRect();
+    if (!sr.width) { thumb.classList.remove("m-segmented__thumb--on"); return; }
+    thumb.style.width = sr.width + "px";
+    thumb.style.height = sr.height + "px";
+    thumb.style.transform = "translate(" + (sr.left - cr.left) + "px," + (sr.top - cr.top) + "px)";
+    thumb.classList.add("m-segmented__thumb--on");
+  }
+  function initSegmented(root) {
+    (root || document).querySelectorAll(".m-segmented").forEach(function (seg) {
+      if (seg.getAttribute("data-m-segmented-init")) return;
+      seg.setAttribute("data-m-segmented-init", "1");
+      moveSegmentedThumb(seg);
+      seg.addEventListener("change", function () { moveSegmentedThumb(seg); });
+      if (window.ResizeObserver) {
+        new ResizeObserver(function () { moveSegmentedThumb(seg); }).observe(seg);
+      } else {
+        window.addEventListener("resize", function () { moveSegmentedThumb(seg); });
+      }
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () { seg.classList.add("m-segmented--ready"); });
+      });
+    });
+  }
+
   /* Tabs: [data-tabs] containing [role=tab][aria-controls] buttons and their panels.
-     Click + ArrowLeft/Right/Home/End (APG automatic activation, roving tabindex). */
+     Click + ArrowLeft/Right/Home/End (APG automatic activation, roving tabindex).
+     A sliding .m-tabs__indicator underline (same pattern as the segmented
+     thumb) tracks the selected tab; placed on activate/resize, transition
+     armed via .m-tabs--ready after the first placement. */
+  function moveTabIndicator(wrap) {
+    var list = wrap.querySelector(".m-tabs__list");
+    if (!list) return;
+    var ind = list.querySelector(".m-tabs__indicator");
+    if (!ind) {
+      ind = document.createElement("span");
+      ind.className = "m-tabs__indicator";
+      ind.setAttribute("aria-hidden", "true");
+      list.appendChild(ind);
+      wrap.classList.add("m-tabs--thumb");
+    }
+    var active = list.querySelector('[role="tab"][aria-selected="true"]');
+    if (!active || !active.offsetWidth) { ind.classList.remove("m-tabs__indicator--on"); return; }
+    ind.style.width = active.offsetWidth + "px";
+    ind.style.transform = "translateX(" + active.offsetLeft + "px)";
+    ind.classList.add("m-tabs__indicator--on");
+  }
   function initTabs(root) {
     (root || document).querySelectorAll("[data-tabs]").forEach(function (wrap) {
       var tabs = Array.prototype.slice.call(wrap.querySelectorAll('.m-tabs__list [role="tab"]'));
@@ -60,6 +125,7 @@
           var panel = document.getElementById(t.getAttribute("aria-controls"));
           if (panel) panel.hidden = !on;
         });
+        moveTabIndicator(wrap);
         if (focus) tab.focus();
       }
       tabs.forEach(function (tab, i) {
@@ -73,8 +139,16 @@
           if (next && !next.disabled) { ev.preventDefault(); activate(next, true); }
         });
       });
+      if (window.ResizeObserver) {
+        new ResizeObserver(function () { moveTabIndicator(wrap); }).observe(wrap);
+      } else {
+        window.addEventListener("resize", function () { moveTabIndicator(wrap); });
+      }
       var selected = tabs.filter(function (t) { return t.getAttribute("aria-selected") === "true"; })[0] || tabs[0];
       activate(selected, false);
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () { wrap.classList.add("m-tabs--ready"); });
+      });
     });
   }
 
@@ -142,6 +216,7 @@
       syncRange(el);
       el.addEventListener("input", function () { syncRange(el); });
     });
+    initSegmented(document);
     initTabs(document);
     document.querySelectorAll("[data-pagination]").forEach(function (nav) {
       renderPagination(nav, nav.getAttribute("data-pagination"), nav.getAttribute("data-current"));
@@ -153,6 +228,7 @@
 
   window.MidnightUI = {
     toast: toast, animateProgress: animateProgress, syncRange: syncRange,
-    initTabs: initTabs, renderPagination: renderPagination
+    initTabs: initTabs, moveTabIndicator: moveTabIndicator, renderPagination: renderPagination,
+    initSegmented: initSegmented, moveSegmentedThumb: moveSegmentedThumb
   };
 })();

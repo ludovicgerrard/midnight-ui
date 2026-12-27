@@ -112,7 +112,9 @@ Declarative hooks: `data-toast data-message="…" data-type="ok"`, `data-progres
 `[data-tabs]`, `[data-pagination="N"]`, `.m-range` (auto-synced). Also exported:
 `MidnightUI.initTabs(root)`, `MidnightUI.renderPagination(el, total, current)`, `MidnightUI.syncRange(el)`.
 
-**Segmented:** real radios in labels (no JS; arrow keys native). Sizes `--xs/sm/lg` + global.
+**Segmented:** real radios in labels (arrow keys native). JS inserts a sliding `.m-segmented__thumb`
+behind the checked span (`.18s cubic-bezier(.4,0,.2,1)` × `--m-motion`, re-placed on change/resize;
+without JS the checked span's own gradient is the fallback). Sizes `--xs/sm/lg` + global.
 ```html
 <div class="m-segmented m-segmented--sm" role="radiogroup" aria-label="View">
   <label><input type="radio" name="v" checked><span>List</span></label>
@@ -130,6 +132,8 @@ Sizes `--xs/sm/lg` + global.
 **Slider:** `<input type="range" class="m-range">` (+ `--xs/sm/lg`); JS syncs `--m-range-pct` for the fill on load/input (`MidnightUI.syncRange`).
 
 **Tabs:** `[data-tabs]` auto-init — click + ←/→/Home/End, roving tabindex, panels toggled via `hidden`.
+JS inserts a sliding `.m-tabs__indicator` underline (same `.18s cubic-bezier(.4,0,.2,1)` × `--m-motion` pattern
+as the segmented thumb; selected tab's border-bottom is the no-JS fallback).
 ```html
 <div class="m-tabs" data-tabs>
   <div class="m-tabs__list" role="tablist">
