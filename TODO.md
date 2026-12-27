@@ -15,12 +15,12 @@ check items off as they land.
 
 ## Phase 1 — CSS-only / small JS (quick wins)
 
-- [ ] **Empty state** — placeholder for "nothing here" (icon, title, hint, action)
-- [ ] **Segmented control** — one-of-several options in a connected pill row (e.g. preview backdrop, view mode)
-- [ ] **Pagination** — page numbers + prev/next
-- [ ] **Skeleton loaders** — shimmering placeholder blocks (complements existing progress/spinner)
-- [ ] **Slider** — styled range input, single thumb first (dual-thumb later)
-- [ ] **Tabs** — tab bar + panels
+- [x] **Empty state** — placeholder for "nothing here" (icon, title, hint, action)
+- [x] **Segmented control** — one-of-several options in a connected pill row (e.g. preview backdrop, view mode)
+- [x] **Pagination** — page numbers + prev/next
+- [x] **Skeleton loaders** — shimmering placeholder blocks (complements existing progress/spinner)
+- [x] **Slider** — styled range input, single thumb first (dual-thumb later)
+- [x] **Tabs** — tab bar + panels
 
 ## Phase 2 — Overlays (shared positioning/focus logic, build once)
 

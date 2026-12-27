@@ -40,7 +40,7 @@ Override after importing the library (or export from the Studio):
 --m-glow-a1 .25  --m-glow-a2 .16                 (ambient gradient alpha)
 --m-btn-pad-y 11px  --m-btn-pad-x 22px           (medium button only)
 --m-input-pad-y 11px (medium only)  --m-input-pad-x 13px (ALL sizes, scaled)
---m-progress-h 10px
+--m-progress-h 10px  --m-range-h 6px (slider track)  --m-skeleton-opacity 1
 --m-sw-w/h/knob/inset: switch geometry (see Size system)
 ```
 
@@ -48,7 +48,8 @@ Override after importing the library (or export from the Studio):
 
 Steps: `xs | sm | md | lg` (md = default). Per-element classes:
 `m-btn--xs/sm/md/lg`, `m-switch--xs/sm/lg`, `m-input--xs/sm/lg`
-(same suffix on `.m-select` / `.m-textarea`).
+(same suffix on `.m-select` / `.m-textarea`; Phase-1 controls `.m-segmented--*`,
+`.m-pagination--*`, `.m-range--*` read the same scale via `--m-seg-*/--m-pg-*/--m-range-thumb` vars).
 Or globally: `data-component-size="xs|sm|lg"` on `<html>` (md = no attr needed).
 
 | Step | Button pad Y/X, font | Switch W×H, knob, inset | Input pad Y, font, textarea min-h |
@@ -107,7 +108,38 @@ MidnightUI.toast("Saved");            // default (cyan edge)
 MidnightUI.toast("Saved", "ok");      // ok | err
 MidnightUI.animateProgress(barEl, onDone);
 ```
-Declarative hooks: `data-toast data-message="…" data-type="ok"`, `data-progress-run="progress-id"`.
+Declarative hooks: `data-toast data-message="…" data-type="ok"`, `data-progress-run="progress-id"`,
+`[data-tabs]`, `[data-pagination="N"]`, `.m-range` (auto-synced). Also exported:
+`MidnightUI.initTabs(root)`, `MidnightUI.renderPagination(el, total, current)`, `MidnightUI.syncRange(el)`.
+
+**Segmented:** real radios in labels (no JS; arrow keys native). Sizes `--xs/sm/lg` + global.
+```html
+<div class="m-segmented m-segmented--sm" role="radiogroup" aria-label="View">
+  <label><input type="radio" name="v" checked><span>List</span></label>
+  <label><input type="radio" name="v"><span>Grid</span></label>
+</div>
+```
+
+**Pagination:** `<nav class="m-pagination" data-pagination="12" data-current="3">` auto-renders
+prev/page/next buttons (1 … window … last, `aria-current="page"`); click re-renders + dispatches
+`m-pagination-change` (`detail.page`). Or call `MidnightUI.renderPagination(el, total, current)`.
+Sizes `--xs/sm/lg` + global.
+
+**Skeleton:** `.m-skeleton` (`--title/--circle/--btn`), decorative — wrap in `aria-busy="true" aria-hidden="true"`.
+
+**Slider:** `<input type="range" class="m-range">` (+ `--xs/sm/lg`); JS syncs `--m-range-pct` for the fill on load/input (`MidnightUI.syncRange`).
+
+**Tabs:** `[data-tabs]` auto-init — click + ←/→/Home/End, roving tabindex, panels toggled via `hidden`.
+```html
+<div class="m-tabs" data-tabs>
+  <div class="m-tabs__list" role="tablist">
+    <button class="m-tabs__tab" role="tab" id="t1" aria-controls="p1" aria-selected="true">One</button>
+    … </div>
+  <div class="m-tabs__panel" role="tabpanel" id="p1" aria-labelledby="t1" tabindex="0">…</div>
+</div>
+```
+
+**Empty state:** `.m-empty` (+ `--sm`) > `.m-empty__icon` (svg) + `.m-empty__title` + `.m-empty__hint` + `.m-empty__action`.
 
 **Utilities:** `.m-mono`, `.m-muted`, `.m-hint`, `.m-divider`.
 

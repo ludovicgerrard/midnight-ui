@@ -102,6 +102,62 @@
     </table>
   </section>
 
+  <section class="m-card">
+    <h2 class="m-card__title"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="4" rx="1"/><rect x="3" y="10" width="18" height="4" rx="1"/><rect x="3" y="16" width="12" height="4" rx="1"/></svg>Segmented, tabs &amp; pagination</h2>
+    <div class="m-segmented m-segmented--sm" role="radiogroup" aria-label="View mode">
+      <label><input type="radio" name="view-mode"><span>List</span></label>
+      <label><input type="radio" name="view-mode" checked><span>Grid</span></label>
+      <label><input type="radio" name="view-mode"><span>Map</span></label>
+      <label><input type="radio" name="view-mode" disabled><span>Soon</span></label>
+    </div>
+    <div class="m-segmented m-segmented--xs" role="radiogroup" aria-label="Density" style="margin-left:12px">
+      <label><input type="radio" name="density" checked><span>Day</span></label>
+      <label><input type="radio" name="density"><span>Week</span></label>
+      <label><input type="radio" name="density"><span>Month</span></label>
+    </div>
+
+    <div class="m-tabs" data-tabs style="margin-top:22px">
+      <div class="m-tabs__list" role="tablist" aria-label="Server details">
+        <button class="m-tabs__tab" type="button" role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true">Overview</button>
+        <button class="m-tabs__tab" type="button" role="tab" id="tab-details" aria-controls="panel-details" aria-selected="false" tabindex="-1">Details</button>
+        <button class="m-tabs__tab" type="button" role="tab" id="tab-settings" aria-controls="panel-settings" aria-selected="false" tabindex="-1">Settings</button>
+      </div>
+      <div class="m-tabs__panel" role="tabpanel" id="panel-overview" aria-labelledby="tab-overview" tabindex="0">Alpha is live on the primary region. Arrow keys move between tabs.</div>
+      <div class="m-tabs__panel" role="tabpanel" id="panel-details" aria-labelledby="tab-details" tabindex="0" hidden>Build 161.0 · chromium headless shell · 42 ms cold start in the last probe.</div>
+      <div class="m-tabs__panel" role="tabpanel" id="panel-settings" aria-labelledby="tab-settings" tabindex="0" hidden>Restart policy, retention and notification routes live here in a real app.</div>
+    </div>
+
+    <nav class="m-pagination" data-pagination="12" data-current="3" aria-label="Pagination" style="margin-top:20px"></nav>
+    <p class="m-hint" id="page-msg" style="margin-top:10px">Page 3 of 12</p>
+  </section>
+
+  <section class="m-card">
+    <h2 class="m-card__title"><svg viewBox="0 0 24 24"><path d="M4 20h16M6 16l4-8 4 5 4-7"/></svg>Slider, skeleton &amp; empty state</h2>
+    <div class="m-field">
+      <label for="demo-range">Volume — <span id="range-val">65</span></label>
+      <input class="m-range" id="demo-range" type="range" min="0" max="100" value="65">
+      <label for="demo-range-sm" class="m-muted" style="font-size:12.5px">Small with a readout</label>
+      <input class="m-range m-range--sm" id="demo-range-sm" type="range" min="0" max="100" value="20" disabled>
+    </div>
+    <hr class="m-divider">
+    <div aria-busy="true" aria-hidden="true" style="display:flex;gap:16px;align-items:flex-start">
+      <div class="m-skeleton m-skeleton--circle"></div>
+      <div style="flex:1;display:grid;gap:10px">
+        <div class="m-skeleton m-skeleton--title" style="width:45%"></div>
+        <div class="m-skeleton" style="width:90%"></div>
+        <div class="m-skeleton" style="width:65%"></div>
+        <div class="m-skeleton m-skeleton--btn"></div>
+      </div>
+    </div>
+    <hr class="m-divider">
+    <div class="m-empty">
+      <div class="m-empty__icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M8 11h6"/></svg></div>
+      <p class="m-empty__title">Nothing found</p>
+      <p class="m-empty__hint">No servers match this filter yet. Clear the search or create the first one.</p>
+      <div class="m-empty__action"><button class="m-btn m-btn--ghost m-btn--sm" type="button" data-toast data-message="Filters cleared">Clear filters</button> <button class="m-btn m-btn--sm" type="button" data-toast data-message="Create server">Create server</button></div>
+    </div>
+  </section>
+
 </div>
 <script src="js/midnight-ui.js"></script>
 <script>
@@ -110,6 +166,12 @@ document.getElementById("demo-form").addEventListener("submit", function (ev) {
   var name = document.getElementById("f-name").value.trim() || "Untitled";
   document.getElementById("form-msg").textContent = "saved “" + name + "”";
   MidnightUI.toast("Configuration saved", "ok");
+});
+document.getElementById("demo-range").addEventListener("input", function () {
+  document.getElementById("range-val").textContent = this.value;
+});
+document.querySelector("[data-pagination]").addEventListener("m-pagination-change", function (ev) {
+  document.getElementById("page-msg").textContent = "Page " + ev.detail.page + " of 12";
 });
 </script>
 </body>

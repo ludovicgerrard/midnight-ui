@@ -62,6 +62,12 @@ cleanly on top without modifying the library.
 | `m-alert--ok/--err/--warn` | Inline alert boxes |
 | `m-table` | Compact dark table |
 | `m-spinner` | CSS loading spinner |
+| `m-segmented` (+ `--xs/sm/lg`) | One-of-several pill row on real radios (native arrow keys) |
+| `m-pagination` (+ `--xs/sm/lg`) | Page buttons; rendered by `MidnightUI.renderPagination` / `[data-pagination]` |
+| `m-skeleton` (+ `--title/--circle/--btn`) | Shimmering loading placeholders |
+| `m-range` (+ `--xs/sm/lg`) | Styled native `<input type=range>` with gradient fill |
+| `m-tabs`, `m-tabs__tab`, `m-tabs__panel` | Tabs with click + arrow-key support (`[data-tabs]` auto-init) |
+| `m-empty` (+ `--sm`) | "Nothing here" placeholder: icon, title, hint, action |
 | `m-hint`, `m-muted`, `m-mono`, `m-divider` | Small utilities |
 
 ## JS helpers (`window.MidnightUI`)
@@ -69,6 +75,9 @@ cleanly on top without modifying the library.
 ```js
 MidnightUI.toast("Saved", "ok");          // types: default | ok | err
 MidnightUI.animateProgress(barEl, done);  // animates a <progress> to 100%
+MidnightUI.renderPagination(navEl, 12, 3); // fires "m-pagination-change" (detail.page)
+MidnightUI.initTabs(root);                // [data-tabs] auto-init on load
+MidnightUI.syncRange(rangeEl);            // .m-range fill auto-synced on load/input
 ```
 
 Declarative hooks (no JS writing needed):

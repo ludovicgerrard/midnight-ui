@@ -15,7 +15,7 @@
     text: "#e6eaf5", muted: "#8b94a9", faint: "#5b657d", panelSolid: "#121826",
     a1: "#6366f1", a2: "#22d3ee", ok: "#34d399", warn: "#fbbf24", err: "#f87171",
     radius: 16, radiusSm: 10, cardPad: 24,
-    inputPadX: 13, progressH: 10, blur: 10,
+    inputPadX: 13, progressH: 10, rangeH: 6, skeletonOpacity: 1, blur: 10,
     glowA1: 0.25, glowA2: 0.16, fontScale: 1, motion: 1
   };
   var DENSITY = { compact: 0.78, comfortable: 1, spacious: 1.25 };
@@ -75,6 +75,8 @@
       { k: "cardPad", label: "Card padding", type: "range", css: "--m-card-pad", min: 8, max: 48, step: 1, unit: "px" },
       { k: "inputPadX", label: "Input padding X (all sizes)", type: "range", css: "--m-input-pad-x", min: 6, max: 32, step: 1, unit: "px" },
       { k: "progressH", label: "Progress height", type: "range", css: "--m-progress-h", min: 4, max: 24, step: 1, unit: "px" },
+      { k: "rangeH", label: "Slider track height", type: "range", css: "--m-range-h", min: 2, max: 16, step: 1, unit: "px" },
+      { k: "skeletonOpacity", label: "Skeleton opacity", type: "range", css: "--m-skeleton-opacity", min: 0.3, max: 1, step: 0.01, pct: true },
       { k: "blur", label: "Glass blur", type: "range", css: "--m-blur", min: 0, max: 24, step: 1, unit: "px" },
       { k: "glowA1", label: "Ambient glow strength (start)", type: "range", css: "--m-glow-a1", min: 0, max: 0.5, step: 0.01, pct: true },
       { k: "glowA2", label: "Ambient glow strength (end)", type: "range", css: "--m-glow-a2", min: 0, max: 0.5, step: 0.01, pct: true }
@@ -86,7 +88,7 @@
     { id: "base", label: "Base structure", props: [
       { k: "__btn", label: "Button style", type: "rootselect", options: ["gradient", "solid", "outline"] },
       { k: "__density", label: "Density", type: "rootselect", options: ["compact", "comfortable", "spacious"] },
-      { k: "__size", label: "Component size (buttons, switch & inputs)", type: "rootselect", options: ["xs", "sm", "md", "lg"] }
+      { k: "__size", label: "Component size (buttons, switch, inputs, segmented, pagination, slider)", type: "rootselect", options: ["xs", "sm", "md", "lg"] }
     ]}
   ];
   var PROP = {};
